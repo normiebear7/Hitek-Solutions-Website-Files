@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>It Didn't Work in the Past | HiTek Solutions</title>
+  <meta name="description" content="Sixteen heaters, one sensor, and an operator who became the control system. How physics, machine learning on logged runs, and an AI apprentice at the HMI would solve it today — human in charge, AI never in the safety circuit." />
+  <link rel="canonical" href="https://hiteksol.com/it-didnt-work-in-the-past.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="It Didn't Work in the Past | HiTek Solutions" />
+  <meta property="og:description" content="Sixteen heaters, one sensor, and an operator who became the control system. How physics, machine learning on logged runs, and an AI apprentice at the HMI would solve it today — human in charge, AI never in the safety circuit." />
+  <meta property="og:url" content="https://hiteksol.com/it-didnt-work-in-the-past.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="It Didn't Work in the Past | HiTek Solutions" />
+  <meta name="twitter:description" content="Sixteen heaters, one sensor, and an operator who became the control system. How physics, machine learning on logged runs, and an AI apprentice at the HMI would solve it today — human in charge, AI never in the safety circuit." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/images/Logo.png" alt="HiTek Solutions logo" />
+        <span>HiTek Solutions</span>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle navigation">Menu</button>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="ai-data-solutions.html">AI + Data</a>
+        <a href="resources.html">Resources</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">From the Plant Floor</span>
+        <h1>It Didn't Work in the Past</h1>
+        <p><em>By Norman Pepe, Hitek Solutions</em></p>
+      </div>
+      <article class="card reveal">
+        <p>About two years ago I was asked to bring a European machine back from the dead. A few others had tried. The servo drives had been sent out twice for expensive evaluation and repair, and they were still questionable as to whether or not they were functional. Understand, this machine was purchased off the floor of a show highlighting equipment used in the plastics industry.</p>
+        <p>Working from a 20-page manual, I spent about six months — between other projects, waiting on parts and answers — tracking down information and talking to manufacturers. Finally I was able to validate the drives and get the machine working, but not without some additional work and component replacement. There was some good that came of all of this, as the machine was much faster now than when it was purchased. The customer even let me bring in young engineers I was mentoring to watch how it was done.</p>
+        <p>One problem remained. It was a particularly hard one, and without solving it, it rendered the machine&#x27;s value to zero.</p>
+        <h2>Sixteen heaters, one zone, one pair of eyes</h2>
+        <p>The machine had 16 heaters forming one huge zone — all different wattages. Sixteen different strengths of heat, run as if they were one. Temperature feedback came from a single infrared sensor. I set up a PLC PID loop that held that one reading within a degree, and I didn&#x27;t like it: one sensor cannot see 16 heaters spread over a big area. Parts of the material can run hot and parts cold while the sensor says everything is fine. It didn&#x27;t work well.</p>
+        <p>The OEM wouldn&#x27;t let me into their PLC — I hadn&#x27;t written it, so I couldn&#x27;t see it. I did receive permission from the customer to replace the existing PLC with something we could actually troubleshoot with. From the HMI I pieced together how their heater control worked, rebuilt it their way, and that didn&#x27;t work either.</p>
+        <p>So the plant manager, the operator, and I conferred. I asked the operator how he had handled it in the past. Six words:</p>
+        <p><strong>&quot;It didn&#x27;t work in the past.&quot;</strong></p>
+        <p>I had access to the solid-state relays, so I gave the operator individual control of each heater&#x27;s on-time and off-time. He didn&#x27;t like it at first. Then he finally did get it, and was able to work with it — for every new product, he&#x27;d dial in 16 heaters by feel until the parts came out right. The machine worked because a good operator became the control system.</p>
+        <p>The customer had a working machine, and it gave me a sense of accomplishment, although I wished I could have done more. A few weeks later I had a massive heart attack — a widow-maker. No worries, I came out of it just fine, but that&#x27;s a story for another time. In my year of rehab I studied AI in depth: data science and machine learning, agents, MCPs, LLMs and models. Then I started integrating those tools into my automation work. Projects that used to be PC and .NET are now Python — the language of choice, with its powerful libraries and packages for all things AI. In the last six months I&#x27;ve written process and machine-data analysis software without writing a line of code myself — working with Claude and GitHub Copilot, reviewing everything, making the model explain itself, testing until I&#x27;m satisfied. One subroutine at a time, never a thousand lines at once. Coding experience still matters; the AI is the apprentice, not the foreman.</p>
+        <h2>The machine I would build today</h2>
+        <p>Which brings me back to those 16 heaters, and the operator dialing them in by feel. Today that job gets solved with the new tools, in three layers.</p>
+        <p><strong>First, physics.</strong> Heat into plastic sheet is known science: each heater&#x27;s wattage and physical size, distance to the material, zone speed over the sheet, material type and thickness, dwell time before the Z-axis head plunges into the mold. A thermal model calculates a starting on/off duty cycle for every heater. That&#x27;s the place to land before any AI flies.</p>
+        <p><strong>Second, machine learning on real runs.</strong> Every run gets logged to a SQL database: the setup, the duty cycles, the temperature readings, the operator&#x27;s adjustments, good parts or scrap. A model trained on that history learns what physics can&#x27;t — this zone runs cold near the edge, this material needs more dwell, this setup worked on a part like this. The operator&#x27;s feel becomes data, and the next operator starts where he left off instead of at square one.</p>
+        <p><strong>Third, the language model as apprentice at the HMI.</strong> The operator asks in plain English, &quot;New part — what&#x27;s my starting setup?&quot; The system queries the database, runs the physics and the learned model, and explains the recommended cycles and why. A Python program sends the approved setup to the machine. The AI never touches the safety circuit and never writes directly to outputs. It recommends, the operator approves, the PLC executes, and hard limits live in PLC logic no matter what the software says.</p>
+        <p>That is the new way forward: not AI replacing the operator, and not an operator left alone with 16 knobs and no memory. Physics for the starting point, machine learning for the experience, a language model to explain it in plain English — and the human in charge of all three.</p>
+        <p>&quot;It didn&#x27;t work in the past&quot; is where too many machines live. It doesn&#x27;t have to be where they stay.</p>
+        <hr />
+        <p><em>Norman Pepe is the founder of Hitek Solutions, LLC, providing industrial automation services — PLCs, HMIs, variable-speed drives, and custom software — across Connecticut and the Northeast. <a href="https://www.hiteksol.com">www.hiteksol.com</a></em></p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="footer-brand">
+        <img class="footer-logo" src="assets/images/Logo.png" alt="HiTek Solutions logo" />
+        <span>© <span data-year></span> HiTek Solutions</span>
+      </div>
+      <div>Curated Knowledge • Faster Answers</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+ window.difyChatbotConfig = {
+  token: '4Jf4ayX9tkjJKown',
+ }
+</script>
+<script
+ src="https://udify.app/embed.min.js"
+ id="4Jf4ayX9tkjJKown"
+ defer>
+</script>
+<style>
+  #dify-chatbot-bubble-button {
+    background-color: #1C64F2 !important;
+  }
+  #dify-chatbot-bubble-window {
+    width: 24rem !important;
+    height: 40rem !important;
+  }
+</style>
+</body>
+</html>
