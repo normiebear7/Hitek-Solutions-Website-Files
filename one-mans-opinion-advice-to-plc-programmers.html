@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One Man's Opinion: Advice to PLC Programmers | HiTek Solutions</title>
+  <meta name="description" content="After 37 years in automation, Norman Pepe's advice to PLC programmers: put ladder aside, learn Structured Text and function blocks, know IEC 61131-3 and IEC 61499, and learn one real programming language." />
+  <link rel="canonical" href="https://hiteksol.com/one-mans-opinion-advice-to-plc-programmers.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="One Man's Opinion: Advice to PLC Programmers | HiTek Solutions" />
+  <meta property="og:description" content="After 37 years in automation, Norman Pepe's advice to PLC programmers: put ladder aside, learn Structured Text and function blocks, know IEC 61131-3 and IEC 61499, and learn one real programming language." />
+  <meta property="og:url" content="https://hiteksol.com/one-mans-opinion-advice-to-plc-programmers.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="One Man's Opinion: Advice to PLC Programmers | HiTek Solutions" />
+  <meta name="twitter:description" content="After 37 years in automation, Norman Pepe's advice to PLC programmers: put ladder aside, learn Structured Text and function blocks, know IEC 61131-3 and IEC 61499, and learn one real programming language." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/images/Logo.png" alt="HiTek Solutions logo" />
+        <span>HiTek Solutions</span>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle navigation">Menu</button>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="ai-data-solutions.html">AI + Data</a>
+        <a href="resources.html">Resources</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">From the Plant Floor</span>
+        <h1>One Man's Opinion: Advice to PLC Programmers</h1>
+        <p><em>By Norman Pepe, Hitek Solutions</em></p>
+      </div>
+      <article class="card">
+        <p>I have been an automation engineer for some 37 years. PLCs, HMIs, drives, machine vision, custom software.</p>
+        <p>What follows is one man&#x27;s opinion. Not a standard, not a sales pitch, not a prediction I would bet the house on. Just what I see coming, from where I stand, offered to younger programmers starting out and to experienced hands like me. And I will say up front: I am interested to hear your opinions and experiences too, especially where you think I have it wrong. That is how this trade has always learned — one engineer telling another what he saw.</p>
+        <h2>Where I started</h2>
+        <p>I came up when ladder logic was not one choice among many — it was the job. It looked like the relay panels it replaced, and that is exactly why it survived: an electrician could read it. If you could read a rung, seal in a motor, and find a fault at 2 a.m. with a meter and a print, you were valuable.</p>
+        <p>You still are. Every plant I walk into has ladder programs running machines, and those machines will need people who can read those rungs for decades. I respect ladder logic. I have made my living with it.</p>
+        <p>But here is what I see: ladder is becoming the maintenance language. Reading rungs, keeping what exists running — that work will be there. Building the future on it is another matter. New systems are connected, data-hungry, and expected to talk to databases, dashboards, and other computers. Ladder was never built for that world, and forcing it is how you get a program nobody can maintain, including the person who wrote it.</p>
+        <p>My opinion, for what it is worth: put ladder logic aside as your main tool. Keep it in the toolbox. Stop building your future on it.</p>
+        <h2>The bridge I am crossing myself</h2>
+        <p>The good news is you do not have to leave the PLC world to move forward. The same standard that gave us ladder — IEC 61131-3 — also gave us Structured Text and function blocks, running on the controllers already in your plant.</p>
+        <p>Structured Text reads like the description you would give a new hire. Decisions, calculations, sequences — the things that become a rat&#x27;s nest in ladder become plain sentences in text.</p>
+        <p>Function blocks are where the real change lives. Build a piece of machine behavior once — a motor, a valve, a pump — test it once, and use it everywhere, the same way every time. That is how modern software is built: small, tested, reusable parts. It is arriving on the plant floor whether we are ready or not.</p>
+        <h2>The standards, as I see them</h2>
+        <p>Two IEC standards are worth knowing by name.</p>
+        <p><strong>IEC 61131-3</strong> is today: ladder, Structured Text, function blocks, one controller scanning one program, over and over.</p>
+        <p><strong>IEC 61499</strong> works differently. Instead of one controller scanning, the application is built from function blocks that run when an event arrives — a switch closes, a part arrives, a tank reaches level — and those blocks can live on many devices at once. Schneider Electric builds on it. Universities teach it. The people who wrote it are still developing it, and I have started studying it myself through a university course.</p>
+        <p>Will 61499 take over next year? No. But a programmer who understands both standards — who can maintain the plant in front of him and explain where the distributed world fits — is a programmer nobody replaces with a cheaper pair of hands. And the function block thinking you build today transfers straight across. Nothing learned is wasted.</p>
+        <p>There is one more thing 61499 allows that 61131-3 was never built for: artificial intelligence and machine learning living inside the control application itself. In the 61131-3 world, AI is something bolted on from outside — a separate computer, a separate program, talking to the PLC across a wire and hoping the timing works out. In 61499, an AI or machine-learning function block is just another block in the network. It receives events like any other block — a vibration reading, a temperature trend, a cycle count — runs its model, and passes its judgment along as an event: this bearing is drifting, this batch is heading out of spec, this motor will need attention before the weekend. The intelligence sits next to the machine, at the edge, in the same application as the control.</p>
+        <p>To be clear about my own rule: the AI block advises, it does not command. Hard actions and safety stay in deterministic control logic, where they belong. But a standard that lets the apprentice sit inside the application, watching and warning in real time, is a standard built for the plant that is coming. 61131-3 cannot do that natively. 61499 can. That alone is reason enough to pay attention.</p>
+        <h2>Learn one real programming language</h2>
+        <p>Here is the part some PLC programmers resist, so I will say it straight: learn JavaScript, or a .NET language like C#, or Java.</p>
+        <p>The plant no longer ends at the PLC. The HMI is a web page. The historian is a database. The report management wants comes from an API. The alarm goes out by text message through an internet service. Those jobs are done in general-purpose languages, and right now they are often done by IT people who do not know a limit switch from a light switch.</p>
+        <p>I have been a software engineer alongside the automation work for years, and I can tell you: the combination is rare, and it is wanted. The programmer who understands the machine <em>and</em> can write the code that connects it to the business is a valuable person.</p>
+        <h2>How I would start, if I were starting</h2>
+        <ol>
+        <li><strong>Structured Text first.</strong> Rewrite a piece of a program you already know in ladder. You will be surprised how fast it comes.</li>
+        <li><strong>Function blocks next.</strong> One good motor block, then a valve block. Use a software package like CODESYS — it is free to use and the simulations are first class. Test them in simulation before they touch a machine.</li>
+        <li><strong>One outside language.</strong> JavaScript for screens and dashboards, C# for Windows and business systems, Java for the widest industrial footprint. A few evenings a week beats one heroic weekend a year.</li>
+        <li><strong>Scout IEC 61499.</strong> Free university courses exist. You are not switching — you are looking over the fence.</li>
+        </ol>
+        <p>If I can do that at my age, a programmer in his twenties or forties has no excuse — and a programmer in his sixties has no reason to count himself out.</p>
+        <p>That is one man&#x27;s opinion, after 37 years. Now I would genuinely like to hear yours. Are you seeing the same shift in your plant? Have you made the move to Structured Text, or does ladder still rule where you work? What has your experience been?</p>
+        <p>The machines are not waiting. Neither should we.</p>
+        <hr />
+        <p><em>Norman Pepe runs Hitek Solutions, LLC, industrial automation in Connecticut and the Northeast. 37 years in automation and counting.</em></p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="footer-brand">
+        <img class="footer-logo" src="assets/images/Logo.png" alt="HiTek Solutions logo" />
+        <span>© <span data-year></span> HiTek Solutions</span>
+      </div>
+      <div>Curated Knowledge • Faster Answers</div>
+    </div>
+  </footer>
+</body>
+</html>
