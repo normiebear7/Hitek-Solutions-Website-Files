@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Whatchu Talkin' 'Bout, Willis? | HiTek Solutions</title>
+  <meta name="description" content="Somebody told me a PLC can't talk to a database. Whatchu talkin' 'bout, Willis? One box: Structured Text logic, a browser operator screen, SQL and spreadsheets from the controller, and an AI apprentice that can read the program. Open systems, no subscription." />
+  <link rel="canonical" href="https://hiteksol.com/whatchu-talkin-bout-willis.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Whatchu Talkin' 'Bout, Willis? | HiTek Solutions" />
+  <meta property="og:description" content="Somebody told me a PLC can't talk to a database. Whatchu talkin' 'bout, Willis? One box: Structured Text logic, a browser operator screen, SQL and spreadsheets from the controller, and an AI apprentice that can read the program. Open systems, no subscription." />
+  <meta property="og:url" content="https://hiteksol.com/whatchu-talkin-bout-willis.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Whatchu Talkin' 'Bout, Willis? | HiTek Solutions" />
+  <meta name="twitter:description" content="Somebody told me a PLC can't talk to a database. Whatchu talkin' 'bout, Willis? One box: Structured Text logic, a browser operator screen, SQL and spreadsheets from the controller, and an AI apprentice that can read the program. Open systems, no subscription." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/images/Logo.png" alt="HiTek Solutions logo" />
+        <span>HiTek Solutions</span>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle navigation">Menu</button>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="ai-data-solutions.html">AI + Data</a>
+        <a href="resources.html">Resources</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">From the Plant Floor</span>
+        <h1>Whatchu Talkin' 'Bout, Willis?</h1>
+        <p><em>By Norman Pepe, Hitek Solutions</em></p>
+      </div>
+      <article class="card">
+        <p>Somebody told me a PLC can't talk to a database. That you need a PC in the middle, special software, a subscription, and a prayer.</p>
+        <p>Whatchu talkin' 'bout, Willis?</p>
+        <p>If you grew up on American television, you know that line. It is Arnold Jackson, played by Gary Coleman, on <em>Diff'rent Strokes</em> — head tilted, squinting at his big brother, every time Willis said something that did not add up. I have been saying it to vendor claims for years. It fits.</p>
+        <p>I have been programming PLCs, HMIs, drives, custom software, and doing data analysis for 37 years. A lot of what I do ends in a database or a spreadsheet — test results, production counts, recipes, reports somebody in an office actually reads. For most of those years, getting data out of a controller meant bolting things together and hoping they stayed bolted.</p>
+        <p>That world is gone. Let me show you what replaced it, because everything I have learned in the last year and a half fits in one place. My weapon of choice is called CoDeSys. I am not selling it — nobody pays me to say that. It is just the tool that lets me build the whole application in one place, and I will show you what I mean.</p>
+        <h2>One box, everything in it</h2>
+        <p>Start with the controller itself. By controller I mean the PLC — the industrial computer that runs the machine, reads the sensors, and drives the outputs. CoDeSys Virtual Control SL is that controller running as a container on a Linux box — an industrial PC in the panel, a server, even a Raspberry Pi. No proprietary hardware. The development software is free. The runtime license is a one-time purchase, scaled to the size of your application — small application, small price. Not rent. Yours.</p>
+        <p>Program it in Structured Text. Plain sentences instead of ladder logic. Build your function blocks once — motor, valve, pump — test them, reuse them everywhere.</p>
+        <p>Reuse is one of the biggest concepts in all of programming, and it is worth saying plainly: create it one time, use it forever. A motor block you wrote and tested on one machine drops into the next machine, and the next. Every reuse is a bug you already found, a test you already ran, hours you do not spend again. That is how one engineer builds like a team.</p>
+        <h2>The operator screen</h2>
+        <p>Need a GUI? It is built in. WebVisu lets you draw your operator screen right inside the same project — buttons, lamps, setpoints, trends, alarms — and the controller serves it as a web page. Open a browser on a tablet on the local network and there is your HMI. No separate panel to buy, no separate software to license.</p>
+        <p>And here is the part I hear about from techs and engineers in the field: ladder is the comfort zone for troubleshooting a system, and that is totally true. A technician can read a rung at 2 a.m. and restart safely. I am not here to take that away from anybody. I am offering Structured Text as an alternative — and asking what we get in return for stepping out of the comfort zone.</p>
+        <p>Start with the lights. They did not disappear — they moved to the I/O blocks, where the wires land, which is where the technician's meter is anyway. And the screen tells you more than a light ever did. A light tells you <em>that</em>. A screen tells you <em>why</em> — which sensor has not made, which stage the sequence is waiting in, how long the timer has left. I built screens like that in .NET years ago. Now they come with the controller — the same PLC running your logic serves the screen, no separate HMI software to buy or maintain.</p>
+        <h2>The database and the spreadsheet</h2>
+        <p>This is the part that made me sit up. There are libraries that let the PLC program itself talk SQL — MySQL, Microsoft SQL Server — read and write, insert and select, right from your Structured Text. Log every test result. Pull the next recipe. No middleware, no PC babysitting the connection.</p>
+        <p>Prefer a spreadsheet? The controller writes CSV files directly, timestamped rows that open straight in Excel. Two hundred fifty-five columns if you need them.</p>
+        <p>And because the controller is a container, the database can be a container right next to it on the same box. They back up together. They move together. If the plant network goes down, the machine keeps logging to its own database and nobody loses a record.</p>
+        <h2>The apprentice</h2>
+        <p>Now add the part I have been writing about. Structured Text is text. AI coding tools think in text. They will draft your state logic, explain your sequence, and help you debug it — because they can read it.</p>
+        <p>Now, somebody will say: but the vendors have AI that writes ladder now. Siemens has an engineering agent that generates ladder inside TIA Portal. Rockwell has a copilot. That is true, and I am not going to pretend otherwise. But look at how those tools actually work. The model still thinks in text. The ladder is generated from text, or drawn by a tool the model drives through a text interface, or compiled from Structured Text and displayed as rungs. Nobody's model is sketching ladder freehand and reasoning about the picture. Ladder help exists — it just works by translating to and from text, and you pay a vendor subscription for the privilege, inside their walls.</p>
+        <p>Write in Structured Text and there is no translation layer and no toll booth. The apprentice reads your program the way you wrote it.</p>
+        <p>Go one step further. Fill an agent with the machine's knowledge — the program, the manuals, the fault history — and let it read live tags. An operator asks, "Why won't it cycle?" and the apprentice answers from the actual logic: stage four, waiting on the clamp sensor, it has not made in three seconds. That is troubleshooting in plain English, apples to apples, because the program is text.</p>
+        <p>The rules do not change. The AI is the apprentice, never the foreman. It watches, predicts, and helps. It is never in the safety circuit. Hard actions stay in deterministic PLC logic. And machine controls stay offline — a screen on the local network with a password, not a door open to the internet.</p>
+        <h2>What it costs, honestly</h2>
+        <p>Free development software. A one-time runtime license, scaled to the size of the job. A database library for a modest one-time price. A Linux box you probably already own. Compare that to the big-name route, where it costs at every step — engineering software before you start, licenses for this and that, and then a subscription on top, paid every year, just to keep using their software on your machine. Even the AI agent that writes your ladder for you is another yearly subscription. Stop paying, stop controlling. I have seen that movie before, with a vendor who would not let me into a program because I had not written it. I set their hardware aside and never looked back. Open systems. Your code, your data, your keys.</p>
+        <h2>The whole app</h2>
+        <p>So here is the culmination, all in one place: control logic in Structured Text, an operator screen served to a browser, a real database logging every run, spreadsheets when the office wants them, and an AI apprentice that can read the program and answer questions about the machine. One edge device. No subscription. Nobody holding your keys but you.</p>
+        <p>A year and a half ago I could not have written that paragraph. I was recovering from a heart attack and starting over. If I can learn this at my age, so can you.</p>
+        <p>Somebody tells you a PLC can't do that?</p>
+        <p>Whatchu talkin' 'bout, Willis?</p>
+        <p>— Norman Pepe, Hitek Solutions</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="footer-brand">
+        <img class="footer-logo" src="assets/images/Logo.png" alt="HiTek Solutions logo" />
+        <span>© <span data-year></span> HiTek Solutions</span>
+      </div>
+      <div>Curated Knowledge • Faster Answers</div>
+    </div>
+  </footer>
+</body>
+</html>
